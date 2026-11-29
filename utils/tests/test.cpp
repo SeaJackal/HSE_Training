@@ -72,7 +72,7 @@ TEST(UtilsTests, SortTest)
 
 TEST(UtilsTests, PartialSortTest)
 {
-    std::vector<int> container = {-1000, 17, 56, -1, -200, 1, 0, -1000};
+    std::vector<int> container = {18, 17, 56, -1, -200, 1, 0, 20};
     std::vector<int> expected_constainer = container;
     const int kStartShift = 1;
     const int kEndShift = 1;
