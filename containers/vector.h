@@ -21,8 +21,8 @@ public:
     const T &operator[](std::size_t index) const noexcept;
 
 private:
+    std::size_t length_;
     std::unique_ptr<T> data_;
-    std::size_t length;
 };
 
 template <typename T>
