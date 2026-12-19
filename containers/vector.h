@@ -1,5 +1,7 @@
 #pragma once
 
+#include <algorithm>
+#include <cassert>
 #include <cstddef>
 #include <memory>
 
@@ -28,27 +30,42 @@ private:
 template <typename T>
 template <typename Iterator>
 MyVector<T>::MyVector(Iterator begin, Iterator end)
+    : length_(std::distance(begin, end)), data_(std::make_unique<T[]>(length_))
 {
+    std::copy(begin, end, data_.get());
 }
 
 template <typename T>
 MyVector<T>::MyVector(const MyVector &other)
+    : length_(other.length_), data_(std::make_unique<T[]>(length_))
 {
+    std::copy_n(other.data_.get(), length_, data_.get());
 }
 
 template <typename T>
 MyVector<T> &MyVector<T>::operator=(const MyVector &other)
 {
+    if (&other == this)
+    {
+        return *this;
+    }
+    length_ = other.length_;
+    data_ = std::make_unique<T[]>(length_);
+    std::copy_n(other.data_.get(), length_, data_.get());
     return *this;
 }
 
 template <typename T>
 T &MyVector<T>::operator[](std::size_t index) noexcept
 {
+    assert(index < length_);
+    return data_.get()[index];
 }
 
 template <typename T>
 const T &MyVector<T>::operator[](std::size_t index) const noexcept
 {
+    assert(index < length_);
+    return data_.get()[index];
 }
 }; // namespace hse::containers
