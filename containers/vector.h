@@ -22,7 +22,7 @@ public:
 
 private:
     std::size_t length_;
-    std::unique_ptr<T> data_;
+    std::unique_ptr<T[]> data_;
 };
 
 template <typename T>
